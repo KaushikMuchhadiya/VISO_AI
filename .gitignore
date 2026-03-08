@@ -1,0 +1,63 @@
+# ============================================
+# VISO AI - .gitignore
+# ============================================
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+eggs/
+*.egg
+
+# --- Virtual Environment ---
+venv/
+env/
+.venv/
+.env/
+
+# --- IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Data (large files) ---
+data/raw/*
+data/processed/*
+data/embeddings/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/embeddings/.gitkeep
+
+# --- Models (large files) ---
+models/face_detector/*.dat
+models/face_detector/*.caffemodel
+models/face_detector/*.pb
+models/face_recognizer/*.h5
+models/face_recognizer/*.pth
+models/classifier/*.pkl
+!models/face_detector/.gitkeep
+!models/face_recognizer/.gitkeep
+!models/classifier/.gitkeep
+
+# --- Logs ---
+*.log
+logs/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- Misc ---
+*.pkl
+*.npy
+*.npz

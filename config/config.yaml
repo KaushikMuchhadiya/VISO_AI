@@ -1,0 +1,79 @@
+# ============================================
+# VISO AI - Configuration File
+# ============================================
+
+# --- Project Settings ---
+project:
+  name: "VISO AI"
+  version: "1.0.0"
+  description: "Intelligent Face Recognition System"
+
+# --- Face Detection Settings ---
+detection:
+  method: "dlib_hog"          # Options: "haar", "dlib_hog", "dlib_cnn", "mtcnn"
+  confidence_threshold: 0.6   # Minimum confidence for face detection
+  min_face_size: 30           # Minimum face size in pixels
+  scale_factor: 1.1           # Scale factor for Haar Cascade
+  min_neighbors: 5            # Min neighbors for Haar Cascade
+
+# --- Pre-processing Settings ---
+preprocessing:
+  target_size: [160, 160]     # Target face image size (width, height)
+  normalize: true             # Normalize pixel values to [0, 1]
+  align_faces: true           # Enable face alignment using landmarks
+  augmentation:
+    enabled: false
+    flip_horizontal: true
+    rotation_range: 15        # Degrees
+    brightness_range: [0.8, 1.2]
+
+# --- Feature Extraction Settings ---
+feature_extraction:
+  method: "dlib"              # Options: "facenet", "dlib"
+  embedding_size: 128         # Face embedding vector dimension
+  model_path: "models/face_recognizer/"
+
+# --- Classifier Settings ---
+classifier:
+  method: "svm"               # Options: "svm", "knn", "cosine"
+  svm:
+    kernel: "linear"
+    C: 1.0
+    probability: true
+  knn:
+    n_neighbors: 5
+    weights: "distance"
+  cosine:
+    threshold: 0.6            # Similarity threshold for recognition
+
+# --- Recognition Settings ---
+recognition:
+  confidence_threshold: 0.6   # Min confidence to classify as "Known"
+  unknown_label: "Unknown"
+  max_faces: 10               # Max faces to detect in single frame
+
+# --- Database Settings ---
+database:
+  type: "sqlite"              # Options: "sqlite", "json"
+  path: "data/embeddings/face_database.db"
+  json_path: "data/embeddings/face_data.json"
+
+# --- Camera Settings ---
+camera:
+  source: 0                   # 0 = default webcam, or video file path
+  resolution: [640, 480]      # Camera resolution (width, height)
+  fps: 30                     # Target FPS
+
+# --- Logging Settings ---
+logging:
+  level: "INFO"               # Options: DEBUG, INFO, WARNING, ERROR
+  log_file: "logs/viso_ai.log"
+  console_output: true
+
+# --- Paths ---
+paths:
+  raw_data: "data/raw/"
+  processed_data: "data/processed/"
+  embeddings: "data/embeddings/"
+  models: "models/"
+  logs: "logs/"
