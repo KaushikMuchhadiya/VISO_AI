@@ -11,23 +11,19 @@
 
 ---
 
-## 📌 Project Overview (Hinglish & English)
+## 📌 Project Overview
 
-### Hinglish:
-**VISO AI** ek next-generation, AI-powered **Face Recognition System** hai jo attendance track karne aur face match karne ke liye banaya gaya hai. Ye system sirf face match hi nahi karta, balki liveness detect (blink detection) bhi karta hai taaki koi photo ya video dikhakar attendance na laga sake. Isme ek futuristic **Streamlit Dashboard** bhi integrated hai jisse aap real-time attendance reports, analytics, aur log entries asani se dekh sakte hain. Ye education institutes, offices, aur security systems ke liye ek perfect solution hai.
-
-### English:
-**VISO AI** is an advanced, AI-powered **Face Recognition System** designed for automated attendance tracking and identity verification. It goes beyond simple face matching by incorporating Liveness Detection (blink detection) to prevent spoofing attacks using printed photos or videos. Coupled with a futuristic **Streamlit Dashboard**, it allows administrators to monitor real-time attendance reports, professional analytics, and secure database logs seamlessly.
+**VISO AI** is an advanced, AI-powered **Face Recognition System** designed for automated attendance tracking and identity verification. It goes beyond simple face matching by incorporating Liveness Detection (blink detection) to prevent spoofing attacks using printed photos or videos. Coupled with a futuristic **Streamlit Dashboard**, it allows administrators to monitor real-time attendance reports, professional analytics, and secure database logs seamlessly. This is a perfect solution for educational institutes, corporate offices, and physical security systems.
 
 ---
 
-## ✨ Key Features / Khaas Baatein
+## ✨ Key Features
 
-- 🕵️ **Real-Time Face Recognition:** Webcam se live face match karke turant attendance lagata hai.
-- 👀 **Liveness Detection (Anti-Spoofing):** Photo ya video dikhakar dhokha nahi diya ja sakta. User ko attendance confirm karne ke liye blink (palak jhapakna) padta hai.
-- 📊 **Futuristic Web Dashboard:** Streamlit par based ek sundar UI jisme aap data visualize kar sakte hain.
-- 🗃️ **Secure Database:** Face embeddings aur user data ko securely handle karta hai.
-- ⚙️ **Modular Architecture:** Pura code alag-alag modules (detection, extraction, classification) mein divide kiya gaya hai jisse isko aage badhana (scale karna) aasan ho.
+- 🕵️ **Real-Time Face Recognition:** Instantly matches faces via live webcam feed to mark attendance.
+- 👀 **Liveness Detection (Anti-Spoofing):** Prevents the system from being fooled by photos or videos. Users must perform a blink to confirm their physical presence.
+- 📊 **Futuristic Web Dashboard:** A beautiful, responsive UI built on Streamlit to visualize attendance data and manage logs.
+- 🗃️ **Secure Database:** Securely manages face embeddings, user profiles, and attendance records.
+- ⚙️ **Modular Architecture:** The codebase is thoroughly organized into specific modules (detection, extraction, classification), making it highly scalable and easy to maintain.
 
 ---
 
@@ -50,140 +46,140 @@ graph TD;
 
 ---
 
-## 🚀 Kaise Run Karein? (Installation & Usage)
+## 🚀 Installation & Usage Guide
 
-### 1. Environment Taiyaar Karein (Setup)
-Sabse pehle Python (3.10+ recommended) aapke system mein hona chahiye. Iske baad neeche diye gaye commands ko apne terminal mein run karein:
+### 1. Environment Setup
+Please ensure that you have Python (3.10+ recommended) installed on your system. Run the following commands in your terminal:
 
 ```bash
-# 1. Repository clone karein
+# 1. Clone the repository
 git clone https://github.com/KaushikMuchhadiya/VISO_AI.git
 cd VISO_AI
 
-# 2. Virtual environment banayein (Isolation ke liye)
+# 2. Create a virtual environment (for isolated dependencies)
 python -m venv venv
 
-# 3. Virtual environment ko activate karein
-# Linux/Mac ke liye:
+# 3. Activate the virtual environment
+# For Linux/Mac:
 source venv/bin/activate
-# Windows ke liye:
+# For Windows:
 # venv\Scripts\activate
 
-# 4. Saari dependencies install karein
+# 4. Install all dependencies
 pip install -r requirements.txt
 ```
 
-### 2. Setup Test Karein (Optional par Recommended)
-Check karein ki saare libraries aur folders sahi se setup hain ya nahi:
+### 2. Run System Diagnostics (Optional but Recommended)
+Verify that all libraries and project directories are correctly configured:
 
 ```bash
 python test_setup.py
 ```
-*Agar sab kuch '✅' dikhaye, matlab system properly configure ho chuka hai!*
+*If everything outputs a '✅', your system is fully configured and ready!*
 
-### 3. Aapka Pehla Face Register Karein
-System ko batana hoga ki aap kaun hain. Apna face system ke database mein save karne ke liye:
+### 3. Register Your First Face
+You must register your face into the system database before it can recognize you:
 
 ```bash
-python app/main.py --mode register --name "Apna_Naam_Yahan_Likhein"
+python app/main.py --mode register --name "Your_Name_Here"
 ```
-*(Camera khulega, apna face camera ki taraf rakhein jab tak required photos capture na ho jayein. Koshish karein ki lighting achi ho.)*
+*(The camera will open. Look directly at the camera until the required number of photos are captured. Ensure you are in a well-lit environment.)*
 
-### 4. Real-time Recognition Chalaein (Attendance Start)
-Ek baar face register hone ke baad, recognition process chalu karne ke liye:
+### 4. Start Real-time Recognition (Attendance Mode)
+Once your face is registered, you can start the real-time recognition process:
 
 ```bash
 python app/main.py --mode webcam
 ```
-**Important Hint:** Liveness confirm karne ke liye jab camera detect kare, toh ek baar 'Blink' (palak jhapakna) zaroor karein! Uske bina attendance mark nahi hogi.
+**Important Hint:** To pass the liveness check, you must **Blink** once when the camera detects your face. Attendance will not be marked without a valid blink.
 
-### 5. Web Dashboard Open Karein (Analytics)
-Professional charts aur attendance reports check karne ke liye web server start karein:
+### 5. Open Web Dashboard (Analytics)
+To view professional charts and access attendance reports, start the web server:
 
 ```bash
 streamlit run app/web_app.py
 ```
-*(Ye command aapke default browser mein ek naya tab open karegi jahan aap dashboard dekh payenge.)*
+*(This command will open a new tab in your default browser where you can view the dashboard.)*
 
 ---
 
-## 📁 Files aur Folders ki Puri Detail (Directory Structure)
+## 📁 Directory Structure
 
-VISO AI ek highly organized project hai. Yahan har file ka kaam samjhaya gaya hai:
+VISO AI is a highly organized project. Here is a breakdown of the file structure:
 
 | Path | Description |
 | :--- | :--- |
-| **`app/main.py`** | **Master Entry Point.** Saare features (webcam, register, test) yahan se control hote hain. Ye CLI tool ki tarah kaam karta hai. |
-| **`app/web_app.py`** | **Streamlit Dashboard.** Isme attendance analytics, graphs, aur database management ka sundar UI hai. |
-| **`app/webcam_recognizer.py`**| Real-time camera feed handle karta hai aur backend Recognition logic ko run karta hai. |
-| **`app/register_face.py`** | Naye logon ko database mein add karne aur unki embeddings generate karne ka script. |
-| **`app/report.py`** | Attendance CSVs aur logs parse karke management ke liye reports generate karta hai. |
-| **`src/recognition_pipeline.py`** | **Brain of VISO.** Ye detection, alignment, aur classification ko sequence mein chalata hai. |
-| **`src/liveness.py`** | Security module. Eye-blink aur facial landmarks detect karta hai taaki photo/video spoofing na ho sake. |
-| **`src/database.py`** | Face embeddings aur person names ko secure tarike se Numpy arrays aur SQLite mein manage karta hai. |
-| **`src/classifier.py`** | Machine Learning algorithms (SVM, KNN, Cosine similarity) jo face embeddings ko pechante hain. |
-| **`src/face_detection.py`** | MTCNN aur Haar Cascade jaisi advanced techniques se image mein face dhoondta hai. |
-| **`src/feature_extraction.py`** | Face ko ek 128-dimensional mathematical vector (embedding) mein badalta hai (using Deep Learning). |
-| **`src/attendance.py`** | Recognized logon ka time aur date properly format karke CSV files mein save karta hai. |
-| **`config/config.yaml`** | System ki settings (Thresholds, file paths, model parameters) yahan se easily change hoti hain. |
-| **`test_setup.py`** | **Testing Tool.** Check karta hai ki dependencies aur folders ka setup sahi se hua hai. |
-| **`data/`** | Data repository: Yahan Embeddings, user photos, aur attendance logs store hote hain. |
-| **`models/`** | Pre-trained weights (e.g. shape_predictor_68_face_landmarks.dat) yahan rakhe hote hain. |
+| **`app/main.py`** | **Master Entry Point.** Controls all features (webcam, register, test). Acts as the primary CLI tool. |
+| **`app/web_app.py`** | **Streamlit Dashboard.** Beautiful UI for attendance analytics, graphs, and database management. |
+| **`app/webcam_recognizer.py`**| Handles the real-time camera feed and executes the backend recognition logic. |
+| **`app/register_face.py`** | Script responsible for adding new users to the database and generating their embeddings. |
+| **`app/report.py`** | Parses attendance CSVs and logs to generate comprehensive management reports. |
+| **`src/recognition_pipeline.py`** | **Brain of VISO.** Orchestrates detection, alignment, and classification in sequence. |
+| **`src/liveness.py`** | Security module. Detects eye-blinks and facial landmarks to prevent photo/video spoofing. |
+| **`src/database.py`** | Securely manages face embeddings and person names using Numpy arrays and SQLite. |
+| **`src/classifier.py`** | Machine Learning algorithms (SVM, KNN, Cosine similarity) used to identify face embeddings. |
+| **`src/face_detection.py`** | Locates faces within an image using advanced techniques like MTCNN and Haar Cascade. |
+| **`src/feature_extraction.py`** | Converts a face into a 128-dimensional mathematical vector (embedding) using Deep Learning. |
+| **`src/attendance.py`** | Formats and saves the time and date of recognized individuals into CSV files. |
+| **`config/config.yaml`** | Configuration file for system settings (Thresholds, file paths, model parameters). |
+| **`test_setup.py`** | **Testing Tool.** Checks if all dependencies and folders are set up correctly. |
+| **`data/`** | Data repository: Stores embeddings, user photos, and attendance logs. |
+| **`models/`** | Stores pre-trained weights (e.g., shape_predictor_68_face_landmarks.dat). |
 
 ---
 
-## 🛠️ Tech Stack Used
+## 🛠️ Technology Stack
 
-Ye project industry-standard tools ka use karke banaya gaya hai:
+This project is built using industry-standard tools and libraries:
 
-- **Computer Vision:** `OpenCV`, `dlib` (Face processing aur landmarks mapping ke liye).
-- **Deep Learning:** `FaceNet` architecture (High accuracy embedding vectors ke liye).
-- **Web Dashboard:** `Streamlit` (Fast aur beautiful UI rendering ke liye).
-- **Machine Learning:** `Scikit-learn` (SVM aur KNN classifiers training ke liye).
+- **Computer Vision:** `OpenCV`, `dlib` (For face processing and facial landmark mapping).
+- **Deep Learning:** `FaceNet` architecture (For high-accuracy embedding vectors).
+- **Web Dashboard:** `Streamlit` (For fast and beautiful UI rendering).
+- **Machine Learning:** `Scikit-learn` (For training SVM and KNN classifiers).
 - **Data Handling:** `Pandas`, `NumPy`, `SQLite/CSV`.
 
 ---
 
 ## 🔒 Security Features (Anti-Spoofing System)
 
-Kayi purane systems ko face mask ya mobile par photo dikhakar bewakoof banaya ja sakta tha. VISO AI mein ye possible nahi hai:
-1. **Dynamic Blink Detection**: System tab tak aapko "Live" nahi manega jab tak wo aapki aankhein jhapakte hue nahi dekh leta (Using EAR - Eye Aspect Ratio algorithm).
-2. **Confidence Thresholding**: Agar face match ka confidence score set kiye gaye threshold se kam hai, toh system person ko 'Unknown' mark karke log kar lega.
+Many older systems could be easily tricked using a face mask or by holding up a photo on a mobile screen. VISO AI prevents this via:
+1. **Dynamic Blink Detection**: The system will not classify you as "Live" until it detects a complete eye blink (Using the EAR - Eye Aspect Ratio algorithm).
+2. **Confidence Thresholding**: If the confidence score of a face match falls below the configured threshold, the system safely logs the person as 'Unknown'.
 
 ---
 
 ## 🙋‍♂️ Frequently Asked Questions (FAQ)
 
-**Q1: System face theek se pehchan nahi raha hai, kya karun?**
-*Ans: Make sure aapke kamre mein lighting achi ho. Face register karte waqt glasses ya mask na pehne.*
+**Q1: The system is having trouble recognizing my face. What should I do?**
+*Ans: Ensure your room is well-lit. Avoid wearing glasses or a mask while registering your face.*
 
-**Q2: Liveness detection fail ho raha hai.**
-*Ans: Camera mein clearly dekhein aur normal speed se blink karein. Agar phir bhi issue ho, toh `config.yaml` mein `EAR_THRESHOLD` ko thoda adjust karein.*
+**Q2: Liveness detection keeps failing.**
+*Ans: Look clearly into the camera and blink at a normal speed. If the issue persists, you may need to slightly adjust the `EAR_THRESHOLD` in `config.yaml`.*
 
-**Q3: Kya main isko apne college project ke liye use kar sakta hoon?**
-*Ans: Haan bilkul! Iska codebase bahut clean aur extendable hai, toh aap isme apne features bhi add kar sakte hain.*
+**Q3: Can I use this for my college project?**
+*Ans: Yes, absolutely! The codebase is clean and extendable, allowing you to build your own features on top of it easily.*
 
 ---
 
 ## 🤝 Contributing
 
-Hum is project ko aur behtar banana chahte hain! Agar aapke paas koi suggestion hai ya aap koi bug fix karna chahte hain:
-1. Is repository ko Fork karein.
-2. Apni feature branch banayein (`git checkout -b feature/AmazingFeature`).
-3. Changes commit karein (`git commit -m 'Add some AmazingFeature'`).
-4. Branch ko push karein (`git push origin feature/AmazingFeature`).
-5. Ek Pull Request (PR) open karein.
+We welcome contributions to make this project even better! If you have suggestions or want to fix a bug:
+1. Fork this repository.
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`).
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`).
+4. Push to the branch (`git push origin feature/AmazingFeature`).
+5. Open a Pull Request.
 
 ---
 
 ## 📜 License
-Ye project **MIT License** ke under ata hai. Iska matlab aap isko freely modify aur use kar sakte hain.
+This project is licensed under the **MIT License**. You are free to modify and use it as per your requirements.
 
 ---
 
 ## 💡 Credits
 Developed with ❤️ by **KaushikMuchhadiya**.
-Ye system next-generation education aur professional environments ke liye design kiya gaya hai.
+Designed for next-generation educational and professional environments.
 
 ---
 <p align="center"><b>🔥 VISO AI - The Future of Intelligent Face Recognition 🔥</b></p>
