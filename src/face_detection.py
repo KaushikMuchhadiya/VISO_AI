@@ -55,6 +55,8 @@ class FaceDetector:
             self._init_dlib_cnn()
         elif self.method == 'mtcnn':
             self._init_mtcnn()
+        elif self.method == 'dnn':
+            self._init_dnn()
         else:
             raise ValueError(f"Unknown detection method: {self.method}")
 
@@ -84,11 +86,32 @@ class FaceDetector:
         self.detector = dlib.cnn_face_detection_model_v1(model_path)
         print(f"[✓] dlib CNN face detector initialized")
 
-    def _init_mtcnn(self):
-        """Initialize MTCNN face detector."""
         from mtcnn import MTCNN
         self.detector = MTCNN(min_face_size=self.min_face_size)
         print(f"[✓] MTCNN face detector initialized")
+
+    def _init_dnn(self):
+        """Initialize OpenCV DNN-based SSD face detector."""
+        model_file = os.path.join('models', 'face_detector', 'res10_300x300_ssd_iter_140000.caffemodel')
+        config_file = os.path.join('models', 'face_detector', 'deploy.prototxt')
+        
+        # Download models if missing (common GitHub sources)
+        if not os.path.exists(model_file) or not os.path.exists(config_file):
+            print("[→] Downloading DNN Face Detector models (approx 10MB)...")
+            import urllib.request
+            os.makedirs("models/face_detector", exist_ok=True)
+            try:
+                urllib.request.urlretrieve("https://raw.githubusercontent.com/opencv/opencv/master/samples/dnn/face_detector/deploy.prototxt", config_file)
+                urllib.request.urlretrieve("https://raw.githubusercontent.com/opencv/opencv_3rdparty/dnn_samples_face_detector_20170830/res10_300x300_ssd_iter_140000.caffemodel", model_file)
+            except Exception as e:
+                print(f"[✗] Failed to download DNN models: {e}")
+                print("[!] Falling back to Haar Cascade.")
+                self.method = 'haar'
+                self._init_haar()
+                return
+            
+        self.dnn_net = cv2.dnn.readNetFromCaffe(config_file, model_file)
+        print("[✓] DNN Face Detector initialized")
 
     def detect(self, image):
         """
@@ -111,6 +134,33 @@ class FaceDetector:
             return self._detect_dlib_cnn(image)
         elif self.method == 'mtcnn':
             return self._detect_mtcnn(image)
+        elif self.method == 'dnn':
+            return self._detect_dnn(image)
+        
+        return self._detect_dnn(image)
+
+    def _detect_dnn(self, image):
+        """Detect faces using OpenCV DNN SSD model."""
+        h, w = image.shape[:2]
+        blob = cv2.dnn.blobFromImage(cv2.resize(image, (300, 300)), 1.0, (300, 300), (104.0, 177.0, 123.0))
+        self.dnn_net.setInput(blob)
+        detections = self.dnn_net.forward()
+        
+        faces = []
+        for i in range(0, detections.shape[2]):
+            confidence = detections[0, 0, i, 2]
+            if confidence > self.confidence_threshold:
+                box = detections[0, 0, i, 3:7] * np.array([w, h, w, h])
+                (startX, startY, endX, endY) = box.astype("int")
+                
+                startX, startY = max(0, startX), max(0, startY)
+                endX, endY = min(w, endX), min(h, endY)
+                
+                width = endX - startX
+                height = endY - startY
+                if width > self.min_face_size and height > self.min_face_size:
+                    faces.append((startX, startY, width, height))
+        return faces
 
     def _detect_haar(self, image):
         """Detect faces using Haar Cascade."""

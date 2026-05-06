@@ -48,6 +48,10 @@ def register_from_webcam(name, num_samples=5, detection_method=None):
     save_dir = os.path.join('data', 'raw', name)
     os.makedirs(save_dir, exist_ok=True)
     
+    # Create window once outside the loop
+    cv2.namedWindow("VISO AI — Face Registration", cv2.WINDOW_NORMAL)
+    cv2.resizeWindow("VISO AI — Face Registration", 1280, 720)
+    
     while captured < num_samples:
         ret, frame = cap.read()
         if not ret:

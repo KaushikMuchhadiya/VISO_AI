@@ -107,45 +107,44 @@ class FPSCounter:
         return (len(self.times) - 1) / elapsed
 
 
-def draw_fancy_box(image, box, label, confidence, color=(0, 255, 0)):
+def draw_fancy_box(image, box, label, confidence, color=(0, 215, 255)):
     """
-    Draw a fancy bounding box with rounded corners and label.
-    
-    Args:
-        image (numpy.ndarray): Image to draw on
-        box (tuple): (x, y, w, h)
-        label (str): Label text
-        confidence (float): Confidence score
-        color (tuple): Box color (B, G, R)
+    Draw a futuristic neon bounding box with corners and glassmorphism label.
     """
     x, y, w, h = box
+    t = 2 # thickness
+    l = min(40, w // 4, h // 4) # corner length
     
-    # Draw main rectangle
-    cv2.rectangle(image, (x, y), (x + w, y + h), color, 2)
+    # Draw main rectangle (thin outline)
+    cv2.rectangle(image, (x, y), (x + w, y + h), color, 1)
     
-    # Corner lines for fancy look
-    corner_len = min(20, w // 4, h // 4)
-    thickness = 3
+    # Draw neon corners (double thickness)
+    thickness = 4
+    # Top Left
+    cv2.line(image, (x, y), (x + l, y), color, thickness)
+    cv2.line(image, (x, y), (x, y + l), color, thickness)
+    # Top Right
+    cv2.line(image, (x + w, y), (x + w - l, y), color, thickness)
+    cv2.line(image, (x + w, y), (x + w, y + l), color, thickness)
+    # Bottom Left
+    cv2.line(image, (x, y + h), (x + l, y + h), color, thickness)
+    cv2.line(image, (x, y + h), (x, y + h - l), color, thickness)
+    # Bottom Right
+    cv2.line(image, (x + w, y + h), (x + w - l, y + h), color, thickness)
+    cv2.line(image, (x + w, y + h), (x + w, y + h - l), color, thickness)
     
-    # Top-left
-    cv2.line(image, (x, y), (x + corner_len, y), color, thickness)
-    cv2.line(image, (x, y), (x, y + corner_len), color, thickness)
-    # Top-right
-    cv2.line(image, (x + w, y), (x + w - corner_len, y), color, thickness)
-    cv2.line(image, (x + w, y), (x + w, y + corner_len), color, thickness)
-    # Bottom-left
-    cv2.line(image, (x, y + h), (x + corner_len, y + h), color, thickness)
-    cv2.line(image, (x, y + h), (x, y + h - corner_len), color, thickness)
-    # Bottom-right
-    cv2.line(image, (x + w, y + h), (x + w - corner_len, y + h), color, thickness)
-    cv2.line(image, (x + w, y + h), (x + w, y + h - corner_len), color, thickness)
+    # Draw Label Tag (Futuristic pill shape)
+    label_text = f"{label.upper()} | {int(confidence*100)}%"
+    (label_w, label_h), baseline = cv2.getTextSize(label_text, cv2.FONT_HERSHEY_DUPLEX, 0.6, 1)
     
-    # Label background
-    label_text = f"{label} ({confidence:.0%})"
-    (tw, th), _ = cv2.getTextSize(label_text, cv2.FONT_HERSHEY_SIMPLEX, 0.6, 2)
-    cv2.rectangle(image, (x, y - th - 12), (x + tw + 8, y), color, cv2.FILLED)
-    cv2.putText(image, label_text, (x + 4, y - 6),
-                cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 0), 2)
+    # Background for label (Glass effect)
+    overlay = image.copy()
+    cv2.rectangle(overlay, (x, y - label_h - 20), (x + label_w + 20, y), color, -1)
+    cv2.addWeighted(overlay, 0.7, image, 0.3, 0, image)
+    
+    # Text
+    cv2.putText(image, label_text, (x + 10, y - 10), 
+                cv2.FONT_HERSHEY_DUPLEX, 0.6, (0, 0, 0), 1, cv2.LINE_AA)
     
     return image
 

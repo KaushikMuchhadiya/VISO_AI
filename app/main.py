@@ -43,7 +43,7 @@ Examples:
     )
     parser.add_argument(
         '--detector', type=str, default=None,
-        choices=['haar', 'dlib_hog', 'dlib_cnn', 'mtcnn'],
+        choices=['haar', 'dlib_hog', 'dlib_cnn', 'mtcnn', 'dnn'],
         help='Face detection method'
     )
     parser.add_argument(

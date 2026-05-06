@@ -58,23 +58,27 @@ class FeatureExtractor:
         model_path = os.path.join('models', 'face_recognizer', 'dlib_face_recognition_resnet_model_v1.dat')
         predictor_path = os.path.join('models', 'face_detector', 'shape_predictor_68_face_landmarks.dat')
         
+        self._use_face_recognition_lib = False
+        
         if os.path.exists(model_path) and os.path.exists(predictor_path):
-            self.face_rec_model = dlib.face_recognition_model_v1(model_path)
-            self.shape_predictor = dlib.shape_predictor(predictor_path)
-            self.face_detector = dlib.get_frontal_face_detector()
-            print(f"[✓] dlib face recognition model initialized (128-d embeddings)")
+            try:
+                self.face_rec_model = dlib.face_recognition_model_v1(model_path)
+                self.shape_predictor = dlib.shape_predictor(predictor_path)
+                self.face_detector = dlib.get_frontal_face_detector()
+                print(f"[✓] dlib face recognition model initialized (128-d embeddings)")
+            except Exception as e:
+                print(f"[⚠] Failed to init dlib models: {e}")
         else:
             # Fallback: use face_recognition library
             try:
                 import face_recognition
+                # Just test if it works
+                dummy = face_recognition.face_locations(np.zeros((10,10,3), dtype=np.uint8))
                 self._use_face_recognition_lib = True
                 print(f"[✓] face_recognition library initialized (128-d embeddings)")
-            except ImportError:
-                raise FileNotFoundError(
-                    f"dlib model not found and face_recognition not installed.\n"
-                    f"Option 1: Download models from http://dlib.net/files/\n"
-                    f"Option 2: pip install face_recognition"
-                )
+            except Exception as e:
+                print(f"[⚠] face_recognition library not ready: {e}")
+                print(f"    Will only support detection until models are installed.")
 
     def _init_facenet(self):
         """Initialize FaceNet model for embedding extraction."""
@@ -92,6 +96,33 @@ class FeatureExtractor:
                 self.model = None
         except ImportError:
             raise ImportError("TensorFlow is required for FaceNet. Install: pip install tensorflow")
+
+    def get_landmarks(self, image, face_box):
+        """Get 68 facial landmarks for the given face box."""
+        if self.method != 'dlib' or self._use_face_recognition_lib:
+            import face_recognition
+            x, y, w, h = face_box
+            face_locations = [(y, x + w, y + h, x)]
+            landmarks_list = face_recognition.face_landmarks(image, face_locations)
+            if not landmarks_list:
+                return None
+            
+            # Convert face_recognition landmarks dictionary to numpy array
+            # Mapping to match dlib 68-point structure roughly
+            # This is a fallback; dlib is preferred for liveness
+            return None # Fallback limited for now
+        
+        import dlib
+        x, y, w, h = face_box
+        rect = dlib.rectangle(x, y, x + w, y + h)
+        rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+        shape = self.shape_predictor(rgb, rect)
+        
+        # Convert shape to numpy array
+        coords = np.zeros((68, 2), dtype="int")
+        for i in range(0, 68):
+            coords[i] = (shape.part(i).x, shape.part(i).y)
+        return coords
 
     def extract(self, image, face_box=None):
         """

@@ -10,8 +10,8 @@ project:
 
 # --- Face Detection Settings ---
 detection:
-  method: "dlib_hog"          # Options: "haar", "dlib_hog", "dlib_cnn", "mtcnn"
-  confidence_threshold: 0.6   # Minimum confidence for face detection
+  method: "dnn"               # Options: "haar", "dlib_hog", "dnn", "mtcnn"
+  confidence_threshold: 0.8   # High threshold to stop ghost faces
   min_face_size: 30           # Minimum face size in pixels
   scale_factor: 1.1           # Scale factor for Haar Cascade
   min_neighbors: 5            # Min neighbors for Haar Cascade
@@ -20,7 +20,7 @@ detection:
 preprocessing:
   target_size: [160, 160]     # Target face image size (width, height)
   normalize: true             # Normalize pixel values to [0, 1]
-  align_faces: true           # Enable face alignment using landmarks
+  align_faces: true           # Enable 5-point face alignment for movement stability
   augmentation:
     enabled: false
     flip_horizontal: true
@@ -44,7 +44,7 @@ classifier:
     n_neighbors: 5
     weights: "distance"
   cosine:
-    threshold: 0.6            # Similarity threshold for recognition
+    threshold: 0.5            # Balanced threshold for recognition (even with movement)
 
 # --- Recognition Settings ---
 recognition:

@@ -125,15 +125,24 @@ class RecognitionPipeline:
                 # Step 4: Classify
                 if self.is_ready:
                     name, confidence = self.classifier.predict(embedding)
+                    
+                    # BALANCED STRICTURE: Permitting movement variation
+                    if confidence < 0.65: # Lowered requirement (from 0.85) for motion blur
+                        name = self.config['recognition']['unknown_label']
+                        confidence = 0.0
                 else:
                     name = self.config['recognition']['unknown_label']
                     confidence = 0.0
+                
+                # Optional: Get landmarks for liveness detection
+                landmarks = self.extractor.get_landmarks(image, box)
                 
                 results.append({
                     'box': box,
                     'name': name,
                     'confidence': confidence,
-                    'embedding': embedding
+                    'embedding': embedding,
+                    'landmarks': landmarks
                 })
                 
             except Exception as e:
